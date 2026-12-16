@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicHub - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #10101b, #493078);
+            color: white;
+        }
+
+        .container {
+            width: 380px;
+            padding: 35px;
+            background: #1e1e30;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #000;
+            text-align: center;
+        }
+
+        h1 {
+            color: #a78bfa;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: none;
+            outline: none;
+            border-radius: 7px;
+            background: #303047;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 7px;
+            background: #8b5cf6;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6d4aff;
+        }
+
+        a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .signup {
+            margin-top: 20px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>♫ MusicHub</h1>
+    <p>Welcome back! Login to continue.</p>
+
+    <form id="loginForm">
+
+        <input type="email" id="email"
+               placeholder="Enter Email" required>
+
+        <input type="password" id="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <div class="signup">
+        Don't have an account?
+        <a href="signup.html">Sign Up</a>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit",
+function(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let user = users.find(u =>
+        u.email === email && u.password === password
+    );
+
+    let message = document.getElementById("message");
+
+    if (user) {
+
+        sessionStorage.setItem("loggedInUser", user.username);
+
+        message.style.color = "lightgreen";
+        message.innerText = "Login successful!";
+
+        setTimeout(() => {
+            window.location.href = "home.html";
+        }, 700);
+
+    } else {
+
+        message.style.color = "red";
+        message.innerText = "Invalid email or password!";
+
+    }
+
+});
+</script>
+
+</body>
+</html>
